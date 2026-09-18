@@ -1,0 +1,288 @@
+{
+  "title": "Website Redesign & Brand Refresh for Northwind Coffee",
+  "currency": "USD",
+  "client": {
+    "name": "Dana Whitfield",
+    "email": "dana@northwindcoffee.example",
+    "company": "Northwind Coffee Roasters"
+  },
+  "theme": {
+    "accentColor": "#b45309",
+    "fontFamily": "lora",
+    "companyName": "Meridian Studio"
+  },
+  "content": {
+    "schemaVersion": 1,
+    "sections": [
+      {
+        "id": "cover",
+        "type": "cover",
+        "headline": "Website Redesign & Brand Refresh",
+        "subheadline": "A conversion-focused rebuild of northwindcoffee.com, built to carry the new roastery brand.",
+        "clientName": "Northwind Coffee Roasters",
+        "preparedBy": "Meridian Studio",
+        "date": "12 September 2026"
+      },
+      {
+        "id": "executive-summary",
+        "type": "rich_text",
+        "heading": "Executive Summary",
+        "body": "Northwind's current site was built for a single-location cafe, and it now has to sell subscriptions for a regional roastery. The checkout drops 68% of subscription signups on mobile, and your team can't update the homepage without developer help.\n\nWe'll rebuild northwindcoffee.com on Shopify with a design system that carries the new roastery brand, a subscription flow designed for mobile first, and a homepage your team edits themselves.\n\nTen weeks from kickoff, **$28,800** for the core engagement, with the site live before the February roastery relaunch."
+      },
+      {
+        "id": "understanding",
+        "type": "rich_text",
+        "heading": "Understanding Your Situation",
+        "body": "From our conversations, three things are true at once:\n\n- The brand has outgrown the site. The roastery positioning doesn't appear anywhere in the current design.\n- Subscriptions are the growth engine, but the signup flow was bolted on and loses most mobile traffic before payment.\n- Your team is blocked on small edits, so seasonal campaigns go out late or not at all.\n\nA redesign that only solved the visual problem would leave the other two in place."
+      },
+      {
+        "id": "approach",
+        "type": "rich_text",
+        "heading": "Our Approach",
+        "body": "We start with the subscription flow rather than the homepage, because it carries the revenue. Once that's designed and instrumented, the rest of the site is built around it.\n\nEverything ships as a component library your team controls, so the homepage becomes a page you edit rather than a ticket you file."
+      },
+      {
+        "id": "scope",
+        "type": "scope_of_work",
+        "heading": "Scope of Work",
+        "intro": "Four workstreams, sequenced so you have a usable site before the roastery relaunch in February.",
+        "items": [
+          {
+            "id": "scope-discovery",
+            "title": "Discovery & information architecture",
+            "description": "Stakeholder interviews, analytics audit of the current site, competitive review, and a new sitemap with page-level content requirements."
+          },
+          {
+            "id": "scope-design",
+            "title": "Visual design system",
+            "description": "Responsive designs for 9 page templates, plus a component library in Figma covering typography, colour, buttons, cards, and product tiles."
+          },
+          {
+            "id": "scope-build",
+            "title": "Front-end build & Shopify integration",
+            "description": "Hand-built Shopify theme, wired to your existing product catalogue and subscription app. Includes accessibility passes to WCAG 2.1 AA."
+          },
+          {
+            "id": "scope-launch",
+            "title": "Launch & handover",
+            "description": "Staged launch with redirect mapping, analytics and conversion tracking, a recorded walkthrough, and a written editing guide for your team."
+          }
+        ]
+      },
+      {
+        "id": "deliverables",
+        "type": "deliverables",
+        "heading": "What You Receive",
+        "items": [
+          { "id": "d-1", "title": "Figma design system", "description": "9 page templates plus a reusable component library, yours to keep." },
+          { "id": "d-2", "title": "Custom Shopify theme", "description": "Hand-built, accessible to WCAG 2.1 AA, with the full theme source." },
+          { "id": "d-3", "title": "Redirect map and analytics setup", "description": "Every old URL mapped, conversion tracking verified against live orders." },
+          { "id": "d-4", "title": "Editing guide and recorded walkthrough", "description": "So your team can run the site without us." }
+        ]
+      },
+      {
+        "id": "how-we-work",
+        "type": "feature_grid",
+        "heading": "How We'll Work Together",
+        "items": [
+          { "id": "w-1", "title": "Weekly 30-minute calls", "description": "Thursdays, with a written summary the same afternoon so nothing lives only in a meeting." },
+          { "id": "w-2", "title": "One shared board", "description": "Every task, decision and open question in one place you can see at any time." },
+          { "id": "w-3", "title": "Three-day review windows", "description": "We need feedback within three business days at each milestone to hold the launch date." },
+          { "id": "w-4", "title": "Direct access", "description": "You work with Priya and Tomas throughout. No account manager in between." }
+        ]
+      },
+      {
+        "id": "timeline",
+        "type": "timeline",
+        "heading": "Timeline",
+        "intro": "Ten weeks from kickoff, assuming feedback within three business days at each review.",
+        "milestones": [
+          { "id": "ms-1", "label": "Kickoff & discovery", "durationLabel": "Weeks 1–2", "description": "Interviews, analytics audit, sitemap sign-off." },
+          { "id": "ms-2", "label": "Design system & key templates", "durationLabel": "Weeks 3–5", "description": "Homepage, product, and subscription templates presented for review." },
+          { "id": "ms-3", "label": "Build", "durationLabel": "Weeks 6–9", "description": "Theme development, content migration, accessibility and cross-browser passes." },
+          { "id": "ms-4", "label": "Launch", "durationLabel": "Week 10", "description": "Staged deploy, redirects, tracking verification, team walkthrough." }
+        ]
+      },
+      {
+        "id": "why-us",
+        "type": "feature_grid",
+        "heading": "Why Work With Us",
+        "items": [
+          { "id": "u-1", "title": "We only build commerce", "description": "31 storefronts for independent food and beverage brands over four years." },
+          { "id": "u-2", "title": "Subscription specialists", "description": "Median 38% lift in online order value within two quarters of launch." },
+          { "id": "u-3", "title": "Three people, no handoff", "description": "The people in this proposal are the people who do the work." },
+          { "id": "u-4", "title": "Accessibility as standard", "description": "WCAG 2.1 AA is included, not a line item." }
+        ]
+      },
+      {
+        "id": "team",
+        "type": "team",
+        "heading": "Who You'll Work With",
+        "members": [
+          { "id": "member-1", "name": "Priya Raman", "role": "Design lead", "bio": "Leads discovery and design. Twelve years in commerce design, previously at Huckleberry." },
+          { "id": "member-2", "name": "Tomas Lindqvist", "role": "Engineering lead", "bio": "Builds every theme we ship. Shopify Plus certified, accessibility specialist." }
+        ]
+      },
+      {
+        "id": "case-studies",
+        "type": "case_studies",
+        "heading": "Comparable Work",
+        "cases": [
+          {
+            "id": "case-1",
+            "client": "Tidewater Provisions",
+            "challenge": "Subscription signups stalled at 40 a month, with a checkout that lost most mobile traffic.",
+            "solution": "Rebuilt the subscription flow mobile-first and rewrote the product pages around delivery cadence.",
+            "result": "Signups nearly doubled within two quarters and the site paid for itself in under five months.",
+            "metricValue": "+94%",
+            "metricLabel": "subscription signups"
+          },
+          {
+            "id": "case-2",
+            "client": "Copper Kettle Bakery",
+            "challenge": "Seasonal campaigns were late every quarter because every edit needed a developer.",
+            "solution": "Shipped an editable component library and trained the marketing team on it.",
+            "result": "Campaigns now ship on schedule, with no developer involvement.",
+            "metricValue": "0",
+            "metricLabel": "dev tickets per campaign"
+          }
+        ]
+      },
+      {
+        "id": "testimonials",
+        "type": "testimonials",
+        "heading": "What Clients Say",
+        "quotes": [
+          {
+            "id": "quote-1",
+            "quote": "The new site paid for itself in under five months. Subscription signups nearly doubled, and we can finally update the homepage ourselves.",
+            "author": "Marcus Oyelaran",
+            "company": "Tidewater Provisions"
+          },
+          {
+            "id": "quote-2",
+            "quote": "Meridian ran the whole project without ever making it our job to manage them. Rare and worth paying for.",
+            "author": "Elena Vasquez",
+            "company": "Copper Kettle Bakery"
+          }
+        ]
+      },
+      {
+        "id": "pricing",
+        "type": "pricing_table",
+        "heading": "Investment",
+        "intro": "Fixed fee for the core engagement. Optional items can be added now or after launch — untick anything you don't want and the total updates.",
+        "items": [
+          {
+            "id": "price-discovery",
+            "name": "Discovery & information architecture",
+            "description": "Interviews, analytics audit, sitemap and content requirements",
+            "quantity": 1,
+            "unitPrice": 480000,
+            "optional": false,
+            "defaultSelected": true
+          },
+          {
+            "id": "price-design",
+            "name": "Visual design system",
+            "description": "9 responsive templates plus Figma component library",
+            "quantity": 1,
+            "unitPrice": 960000,
+            "optional": false,
+            "defaultSelected": true
+          },
+          {
+            "id": "price-build",
+            "name": "Front-end build & Shopify integration",
+            "description": "Custom theme, catalogue and subscription wiring, WCAG 2.1 AA",
+            "quantity": 1,
+            "unitPrice": 1440000,
+            "optional": false,
+            "defaultSelected": true
+          },
+          {
+            "id": "price-photo",
+            "name": "Product photography day",
+            "description": "Full studio day, 40 retouched images, shot at your roastery",
+            "quantity": 1,
+            "unitPrice": 320000,
+            "optional": true,
+            "defaultSelected": true
+          },
+          {
+            "id": "price-copy",
+            "name": "Copywriting",
+            "description": "Homepage, about, and subscription page copy, two revision rounds",
+            "quantity": 1,
+            "unitPrice": 280000,
+            "optional": true,
+            "defaultSelected": false
+          },
+          {
+            "id": "price-care",
+            "name": "Post-launch care plan",
+            "description": "Monthly updates, monitoring, and 4 hours of changes per month",
+            "quantity": 6,
+            "unitPrice": 65000,
+            "unitLabel": "months",
+            "optional": true,
+            "defaultSelected": false
+          }
+        ],
+        "discount": { "kind": "percent", "value": 5, "label": "Returning client discount" },
+        "taxRatePercent": 8.5,
+        "taxLabel": "Sales tax (8.5%)",
+        "note": "50% due at kickoff, 50% on launch. Invoices are net 14."
+      },
+      {
+        "id": "terms",
+        "type": "terms",
+        "heading": "Terms & Conditions",
+        "body": "**Scope & changes.** The fees above cover the deliverables listed in Scope of Work. Additional pages, templates, or integrations are quoted separately at $150/hour before any work begins.\n\n**Schedule.** The ten-week timeline assumes review feedback within three business days at each milestone. Longer review cycles shift the launch date by the same amount.\n\n**Payment.** 50% is due at kickoff and 50% on launch, net 14. Work pauses on invoices more than 14 days overdue.\n\n**Ownership.** On final payment, all design files, theme code, and assets transfer to Northwind Coffee Roasters. We retain the right to show the work in our portfolio.\n\n**Cancellation.** Either party may end the engagement in writing. You pay for work completed to that point; we hand over everything produced so far."
+      },
+      {
+        "id": "agreement",
+        "type": "rich_text",
+        "heading": "Agreement",
+        "body": "Signing below means: we deliver the scope described above on the ten-week schedule, and Northwind Coffee Roasters pays the accepted total in two instalments, net 14. Either side can end the engagement in writing, with payment due for work completed. Nothing else is committed."
+      },
+      {
+        "id": "signature",
+        "type": "signature_block",
+        "heading": "Accept This Proposal",
+        "intro": "Signing indicates your acceptance of the scope, pricing, and terms set out above.",
+        "consentText": "By typing my name and signing below, I agree to the scope, pricing, and terms described in this proposal, and I confirm I am authorised to enter into this agreement on behalf of my organisation.",
+        "requireTypedEmail": true,
+        "allowDecline": true
+      },
+      {
+        "id": "payment",
+        "type": "payment",
+        "heading": "Payment Schedule",
+        "schedule": [
+          {
+            "id": "pay-1",
+            "label": "Kickoff instalment",
+            "description": "Due on signature, before discovery begins",
+            "percentOfTotal": 50,
+            "dueLabel": "On signing"
+          },
+          {
+            "id": "pay-2",
+            "label": "Launch instalment",
+            "description": "Due when the site goes live",
+            "percentOfTotal": 50,
+            "dueLabel": "Week 10, net 14"
+          }
+        ],
+        "methodsNote": "Bank transfer or card. An invoice follows within one business day of signature."
+      },
+      {
+        "id": "next-steps",
+        "type": "rich_text",
+        "heading": "Next Steps",
+        "body": "1. Review the pricing above and tick the optional items you want included.\n2. Sign below — that's enough to reserve your slot.\n3. We'll send a kickoff invoice and a scheduling link within one business day.\n\nThis proposal is valid for 30 days. Questions before signing? Reply to the email this link came from, or call Priya directly on (503) 555-0142."
+      }
+    ]
+  }
+}

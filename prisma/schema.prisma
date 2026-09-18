@@ -1,0 +1,235 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Prisma 7: the connection URL lives in prisma.config.ts (for migrations) and
+// is passed to PrismaClient through a driver adapter (see lib/db.ts).
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProposalStatus {
+  DRAFT
+  SENT
+  VIEWED
+  ACCEPTED
+  DECLINED
+}
+
+enum CommentAuthorType {
+  OWNER
+  CLIENT
+}
+
+enum CommentVisibility {
+  /** Only visible in the dashboard — never rendered on the client-facing page. */
+  INTERNAL
+  /** Visible to the client on the proposal page. */
+  CLIENT
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Client {
+  id        String     @id @default(cuid())
+  name      String
+  email     String?
+  company   String?
+  phone     String?
+  notes     String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  proposals Proposal[]
+
+  @@index([email])
+}
+
+model Proposal {
+  id       String  @id @default(cuid())
+  slug     String  @unique
+  title    String
+  clientId String?
+  client   Client? @relation(fields: [clientId], references: [id])
+
+  status         ProposalStatus @default(DRAFT)
+  content        Json
+  theme          Json
+  contentVersion Int            @default(1)
+  currency       String         @default("USD")
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sentAt        DateTime?
+  firstViewedAt DateTime?
+  lastViewedAt  DateTime?
+  acceptedAt    DateTime?
+  declinedAt    DateTime?
+  declineReason String?
+  expiresAt     DateTime?
+
+  viewEvents ViewEvent[]
+  signature  Signature?
+  comments   Comment[]
+  versions   ProposalVersion[]
+  payments   Payment[]
+
+  @@index([status])
+  @@index([clientId])
+}
+
+model Comment {
+  id         String   @id @default(cuid())
+  proposalId String
+  proposal   Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  /** Anchors the thread to a section id within content.sections. Null = whole proposal. */
+  sectionId String?
+
+  authorType  CommentAuthorType
+  authorName  String
+  authorEmail String?
+  body        String
+  visibility  CommentVisibility @default(CLIENT)
+
+  parentId String?
+  parent   Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentReplies")
+
+  resolvedAt   DateTime?
+  resolvedBy   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([proposalId])
+  @@index([proposalId, sectionId])
+  @@index([parentId])
+}
+
+model ProposalVersion {
+  id         String   @id @default(cuid())
+  proposalId String
+  proposal   Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  version Int
+  title   String
+  content Json
+  theme   Json
+  /** Short note on what changed, e.g. "AI generated", "Reduced scope". */
+  label     String?
+  createdAt DateTime @default(now())
+
+  @@unique([proposalId, version])
+  @@index([proposalId])
+}
+
+model Payment {
+  id         String   @id @default(cuid())
+  proposalId String
+  proposal   Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  /** The id of the schedule entry in content.sections[payment].schedule this row bills. */
+  scheduleId String
+
+  label    String
+  /** Integer minor units, matching the proposal currency. */
+  amount   Int
+  currency String        @default("USD")
+  status   PaymentStatus @default(PENDING)
+
+  /** Provider-agnostic so a processor can be wired in without a schema rebuild. */
+  provider    String?
+  /** Stripe Checkout Session id, kept for the audit trail. */
+  providerRef String?
+  /** Stripe PaymentIntent id, recorded once the payment actually succeeds. */
+  providerPaymentId String?
+
+  dueLabel  String?
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Makes materialising the schedule idempotent — one row per schedule line.
+  @@unique([proposalId, scheduleId])
+  @@index([proposalId])
+}
+
+model Template {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  content     Json
+  theme       Json
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/** Single-row company branding defaults, applied to new proposals. */
+model Branding {
+  id          String   @id @default("default")
+  companyName String?
+  logoUrl     String?
+  accentColor String   @default("#2563eb")
+  fontFamily  String   @default("inter")
+  senderName  String?
+  senderEmail String?
+  websiteUrl  String?
+  /** Boilerplate reused across proposals, offered to the AI as source material. */
+  defaultTerms String?
+  aboutCompany String?
+  updatedAt    DateTime @updatedAt @default(now())
+}
+
+model ViewEvent {
+  id         String   @id @default(cuid())
+  proposalId String
+  proposal   Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  sessionId   String
+  type        String
+  sectionId   String?
+  sectionType String?
+  durationMs  Int?
+  ip          String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  @@index([proposalId])
+  @@index([proposalId, sessionId])
+  @@index([proposalId, type])
+}
+
+model Signature {
+  id         String   @id @default(cuid())
+  proposalId String   @unique
+  proposal   Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+
+  typedName      String
+  typedEmail     String
+  signatureImage String
+  consentText    String
+
+  // SHA-256 of the exact content JSON that was on screen when signed, so a later
+  // edit to the proposal cannot silently change what the client agreed to.
+  contentSnapshotHash String
+
+  /**
+   * The pricing total the client actually accepted, in integer minor units,
+   * computed server-side from the optional items they had selected at the moment
+   * of signing. This is the authoritative figure percentage-based payment lines
+   * bill against. Null for signatures taken before this was captured.
+   */
+  acceptedTotal Int?
+
+  /** Which pricing item ids were included, kept so the total can be explained. */
+  selectedPricingItemIds String[]
+
+  ip        String
+  userAgent String
+  createdAt DateTime @default(now())
+}
