@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14181f;
+  --color-ink-soft: #4a5261;
+  --color-ink-faint: #79818f;
+  --color-rule: #e3e1dc;
+  --color-rule-strong: #cdcac3;
+  --color-surface: #ffffff;
+  --color-tint: #faf9f7;
+  --color-accent: #2563eb;
+
+  /* Data-viz roles: single sequential blue ramp (magnitude), recessive chrome. */
+  --color-viz-fill: #2a78d6;
+  --color-viz-track: #cde2fb;
+  --color-viz-muted: #898781;
+  --color-viz-baseline: #c3c2b7;
+
+  --color-status-draft: #6b7280;
+  --color-status-sent: #2563eb;
+  --color-status-viewed: #7c3aed;
+  --color-status-accepted: #15803d;
+  --color-status-declined: #b91c1c;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Proposal typefaces. Preferred face first, then a close, widely-installed
+   fallback — so a proposal looks deliberate even where the font isn't present. */
+.ff-sans {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+.ff-lora {
+  font-family: Lora, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.ff-playfair {
+  font-family: "Playfair Display", Didot, "Times New Roman", Georgia, serif;
+}
+
+.ff-slab {
+  font-family: "Roboto Slab", Rockwell, "Bookman Old Style", Georgia, serif;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Accent-derived surfaces, so one theme colour yields a coherent set of tints. */
+.accent-wash {
+  background-color: color-mix(in srgb, var(--color-accent) 7%, white);
+}
+
+.accent-wash-strong {
+  background-color: color-mix(in srgb, var(--color-accent) 14%, white);
+}
+
+.accent-border {
+  border-color: color-mix(in srgb, var(--color-accent) 30%, white);
+}
+
+.accent-ink {
+  color: color-mix(in srgb, var(--color-accent) 78%, black);
+}
+
+/* Long-form markdown blocks (about, terms, custom rich text). */
+.prose-proposal {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink-soft);
+}
+
+.prose-proposal > * + * {
+  margin-top: 1.1em;
+}
+
+.prose-proposal strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.prose-proposal em {
+  font-style: italic;
+}
+
+.prose-proposal a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-proposal h2,
+.prose-proposal h3 {
+  color: var(--color-ink);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.8em;
+}
+
+.prose-proposal h2 {
+  font-size: 1.35rem;
+}
+
+.prose-proposal h3 {
+  font-size: 1.15rem;
+}
+
+.prose-proposal ul,
+.prose-proposal ol {
+  padding-left: 1.4em;
+}
+
+.prose-proposal ul {
+  list-style: disc;
+}
+
+.prose-proposal ol {
+  list-style: decimal;
+}
+
+.prose-proposal li + li {
+  margin-top: 0.4em;
+}
+
+.prose-proposal li::marker {
+  color: var(--color-ink-faint);
+}
+
+.prose-proposal blockquote {
+  border-left: 2px solid var(--color-accent);
+  padding-left: 1.1em;
+  font-style: italic;
+}
+
+.prose-proposal hr {
+  border-color: var(--color-rule);
+  margin-block: 2em;
+}
+
+.prose-proposal code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--color-tint);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* Print / Save-as-PDF. Interactive chrome disappears; sections stay whole. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .proposal-section {
+    padding-block: 1.5rem !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: #666;
+    word-break: break-all;
+  }
+}
