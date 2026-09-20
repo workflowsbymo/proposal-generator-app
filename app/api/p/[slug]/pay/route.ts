@@ -30,7 +30,7 @@ export async function POST(
 
   const proposal = await prisma.proposal.findUnique({
     where: { slug },
-    include: { signature: true },
+    include: { signature: true, client: { select: { email: true } } },
   });
   if (!proposal) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
@@ -71,9 +71,23 @@ export async function POST(
 
   const base = appBaseUrl();
 
+  // Prefill the email on Stripe's hosted page: the person signing is the person
+  // paying, so the address they typed at signature is the best guess, then the
+  // client record. `Signature.typedEmail` is non-nullable but may be an empty
+  // string (sections can set requireTypedEmail: false), so blanks are treated
+  // as absent — passing "" would be rejected rather than just ignored.
+  // Omitting the field entirely makes Stripe collect it, which is the correct
+  // fallback. This has no bearing on where notifications go: those always use
+  // ADMIN_EMAIL.
+  const prefillEmail =
+    [proposal.signature?.typedEmail, proposal.client?.email]
+      .map((value) => value?.trim())
+      .find((value) => value && value.length > 0) ?? undefined;
+
   try {
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
+      ...(prefillEmail ? { customer_email: prefillEmail } : {}),
       line_items: [
         {
           quantity: 1,
