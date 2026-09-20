@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { z } from "zod";
 import { getRequestIp, getUserAgent, hashContent } from "@/lib/audit";
 import { prisma } from "@/lib/db";
+import { notifySigned } from "@/lib/notifications";
 import { defaultSelection, pricingTotalFor } from "@/lib/payments";
 import { parseProposalContent } from "@/lib/schema/proposal-content";
 
@@ -46,7 +47,7 @@ export async function POST(
 
   const proposal = await prisma.proposal.findUnique({
     where: { slug },
-    include: { signature: true },
+    include: { signature: true, client: { select: { name: true, company: true } } },
   });
   if (!proposal) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
@@ -115,6 +116,24 @@ export async function POST(
     }
     throw error;
   }
+
+  // Reached only when the conditional update above actually flipped the status,
+  // so a second signing attempt (409) never sends a second email.
+  after(() =>
+    notifySigned(
+      {
+        id: proposal.id,
+        title: proposal.title,
+        clientLabel: proposal.client?.company ?? proposal.client?.name ?? null,
+      },
+      {
+        typedName: parsed.data.typedName,
+        typedEmail: parsed.data.typedEmail,
+        acceptedTotal: capturedTotal,
+        currency: proposal.currency,
+      }
+    )
+  );
 
   return NextResponse.json({ ok: true, acceptedAt: signedAt.toISOString() });
 }

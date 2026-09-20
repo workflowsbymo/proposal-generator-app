@@ -62,7 +62,7 @@ export function AddSectionMenu({
         aria-label={label}
         title={label}
         onClick={() => setOpen((current) => !current)}
-        className={`flex h-6 items-center gap-1.5 rounded-full border border-rule-strong bg-surface px-2.5 text-xs font-medium text-ink-faint transition-opacity hover:text-ink ${
+        className={`flex h-6 items-center gap-1.5 rounded-full border border-rule-strong bg-paper px-2.5 text-xs font-medium text-ink-faint transition-opacity hover:text-ink ${
           open ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
         }`}
       >
@@ -70,7 +70,7 @@ export function AddSectionMenu({
       </button>
 
       {open ? (
-        <div className="absolute left-1/2 top-8 w-[20rem] -translate-x-1/2 overflow-hidden rounded-xl border border-rule bg-surface shadow-[0_8px_30px_rgba(20,24,31,0.12)]">
+        <div className="absolute left-1/2 top-8 w-[20rem] -translate-x-1/2 overflow-hidden rounded-xl border border-rule bg-paper shadow-[0_8px_30px_rgba(20,24,31,0.12)]">
           <div className="max-h-[22rem] overflow-y-auto py-1.5">
             {GROUPS.map((group) => (
               <div key={group.label} className="px-1.5 py-1">
@@ -85,7 +85,7 @@ export function AddSectionMenu({
                       onSelect(type);
                       setOpen(false);
                     }}
-                    className="block w-full rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-tint"
+                    className="block w-full rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-paper-sunk"
                   >
                     <span className="block text-sm font-medium text-ink">
                       {SECTION_TYPE_LABELS[type]}

@@ -76,3 +76,13 @@ export function countsBySection(threads: CommentView[]): Record<string, number> 
 export function unresolvedCount(threads: CommentView[]): number {
   return threads.filter((thread) => thread.resolvedAt === null).length;
 }
+
+/** Human name for a section id, for notifications and summaries. */
+export function sectionTitleFor(
+  sections: { id: string; type: string; heading?: string; headline?: string }[],
+  sectionId: string | null
+): string {
+  const section = sections.find((entry) => entry.id === sectionId);
+  if (!section) return "the proposal";
+  return section.heading || section.headline || section.type.replace(/_/g, " ");
+}

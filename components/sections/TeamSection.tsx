@@ -21,7 +21,7 @@ export function TeamSection({ section }: { section: TeamSectionData }) {
             ) : (
               <span
                 aria-hidden
-                className="accent-wash-strong accent-ink flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-lg font-semibold"
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-rule-strong font-serif text-[length:var(--text-lead)] text-ink-soft"
               >
                 {initials(member.name)}
               </span>

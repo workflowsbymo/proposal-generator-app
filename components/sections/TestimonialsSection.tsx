@@ -16,7 +16,7 @@ export function TestimonialsSection({ section }: { section: TestimonialsSectionD
             </blockquote>
             <figcaption className="mt-4 text-sm text-ink-faint">
               <span className="font-medium text-ink-soft">{quote.author}</span>
-              {quote.company ? <span> · {quote.company}</span> : null}
+              {quote.company ? <span className="block">{quote.company}</span> : null}
             </figcaption>
           </figure>
         ))}

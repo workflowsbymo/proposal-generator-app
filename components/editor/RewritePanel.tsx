@@ -67,7 +67,7 @@ export function RewritePanel({
   const proposedFields = proposed ? summarizeSection(proposed, currency) : null;
 
   return (
-    <div className="border-t border-rule bg-tint px-4 py-4">
+    <div className="border-t border-rule bg-paper-sunk px-4 py-4">
       <label className="block">
         <span className="mb-2 block text-sm font-medium text-ink-soft">
           What should change about this section?
@@ -78,7 +78,7 @@ export function RewritePanel({
           rows={2}
           autoFocus
           placeholder="e.g. make this more concise"
-          className="w-full rounded-lg border border-rule-strong bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition-colors focus:border-ink"
+          className="w-full rounded-lg border border-rule-strong bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition-colors focus:border-ink"
         />
       </label>
 
@@ -88,7 +88,7 @@ export function RewritePanel({
             key={suggestion}
             type="button"
             onClick={() => setInstruction(suggestion)}
-            className="rounded-full border border-rule-strong bg-surface px-3 py-1 text-xs text-ink-soft transition-colors hover:bg-tint"
+            className="rounded-full border border-rule-strong bg-paper px-3 py-1 text-xs text-ink-soft transition-colors hover:bg-paper-sunk"
           >
             {suggestion}
           </button>
@@ -110,13 +110,13 @@ export function RewritePanel({
       </div>
 
       {error ? (
-        <p className="mt-4 whitespace-pre-wrap rounded-lg bg-[#fef2f2] px-4 py-3 text-sm text-[#b91c1c]">
+        <p className="mt-4 whitespace-pre-wrap rounded-lg notice-error px-4 py-3 text-sm ">
           {error}
         </p>
       ) : null}
 
       {proposed && proposedFields ? (
-        <div className="mt-5 rounded-xl border border-rule bg-surface p-4">
+        <div className="mt-5 rounded-xl border border-rule bg-paper p-4">
           <p className="text-sm font-medium text-ink">Proposed rewrite</p>
           <p className="mt-1 text-xs text-ink-faint">
             Nothing has changed yet. Review it, then accept or discard.

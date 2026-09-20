@@ -13,7 +13,10 @@ export const ThemeSchema = z.object({
 
 export type Theme = z.infer<typeof ThemeSchema>;
 
+/** Muted leather ochre — the design's accent, spent only on decision points. */
+export const DEFAULT_ACCENT = "#8B6F47";
+
 export const DEFAULT_THEME: Theme = {
-  accentColor: "#2563eb",
+  accentColor: DEFAULT_ACCENT,
   fontFamily: "inter",
 };

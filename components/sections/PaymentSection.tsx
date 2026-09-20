@@ -70,28 +70,28 @@ export function PaymentSection({
     payments.length > 0 && payments.every((payment) => payment.status === "PAID");
 
   return (
-    <SectionShell id={section.id} type={section.type} tone="tint">
+    <SectionShell id={section.id} type={section.type} tone="sunk">
       <SectionHeading>{section.heading}</SectionHeading>
       {section.intro ? <Markdown className="mb-8">{section.intro}</Markdown> : null}
 
       {notice === "cancelled" ? (
-        <p className="mb-6 rounded-xl border border-[#fde68a] bg-[#fffbeb] px-4 py-3 text-sm text-[#92400e]">
+        <p className="mb-6 rounded-xl border border-[#fde68a] notice-warn px-4 py-3 text-sm ">
           Payment not completed — nothing was charged. You can try again whenever you&apos;re
           ready.
         </p>
       ) : null}
       {notice === "success" ? (
-        <p className="mb-6 rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm text-[#15803d]">
+        <p className="mb-6 rounded-xl border border-[#bbf7d0] notice-success px-4 py-3 text-sm ">
           Payment received — thank you. A receipt is on its way from Stripe.
         </p>
       ) : null}
       {allPaid ? (
-        <p className="mb-6 rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm font-medium text-[#15803d]">
+        <p className="mb-6 rounded-xl border border-[#bbf7d0] notice-success px-4 py-3 text-sm font-medium ">
           This proposal is fully paid.
         </p>
       ) : null}
 
-      <ol className="divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-surface">
+      <ol className="divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-paper">
         {section.schedule.map((entry, index) => {
           const payment = byScheduleId.get(entry.id);
           const amount = payment
@@ -106,7 +106,7 @@ export function PaymentSection({
             <li key={entry.id} id={entry.id} className="p-6">
               <div className="flex items-start justify-between gap-6">
                 <div className="flex min-w-0 gap-5">
-                  <span className="accent-wash-strong accent-ink flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums">
+                  <span className="tnum w-5 shrink-0 pt-0.5 text-[length:var(--text-meta)] text-ink-faint">
                     {index + 1}
                   </span>
                   <div className="min-w-0">
@@ -117,7 +117,7 @@ export function PaymentSection({
                       </p>
                     ) : null}
                     {entry.dueLabel ? (
-                      <p className="mt-2 text-xs uppercase tracking-[0.12em] text-ink-faint">
+                      <p className="mt-1.5 text-[length:var(--text-meta)] text-ink-faint">
                         {entry.dueLabel}
                       </p>
                     ) : null}
@@ -152,7 +152,7 @@ export function PaymentSection({
       </ol>
 
       {error ? (
-        <p className="mt-5 rounded-lg bg-[#fef2f2] px-4 py-3 text-sm text-[#b91c1c]">{error}</p>
+        <p className="mt-5 rounded-lg notice-error px-4 py-3 text-sm ">{error}</p>
       ) : null}
 
       {!accepted ? (
@@ -171,8 +171,8 @@ export function PaymentSection({
 function StatusPill({ status }: { status: PaymentView["status"] }) {
   const styles: Record<PaymentView["status"], { label: string; className: string }> = {
     PENDING: { label: "Due", className: "bg-ink/[0.06] text-ink-soft" },
-    PAID: { label: "Paid", className: "bg-[#f0fdf4] text-[#15803d]" },
-    FAILED: { label: "Payment failed", className: "bg-[#fef2f2] text-[#b91c1c]" },
+    PAID: { label: "Paid", className: "notice-success " },
+    FAILED: { label: "Payment failed", className: "notice-error " },
     REFUNDED: { label: "Refunded", className: "bg-[#f5f3ff] text-[#6d28d9]" },
   };
   const style = styles[status];

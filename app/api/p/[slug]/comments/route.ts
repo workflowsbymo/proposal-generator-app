@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { loadThreads } from "@/lib/comments";
+import { loadThreads, sectionTitleFor } from "@/lib/comments";
+import { notifyClientComment } from "@/lib/notifications";
 import { parseProposalContent } from "@/lib/schema/proposal-content";
 
 const PostCommentSchema = z.object({
@@ -15,7 +16,12 @@ const PostCommentSchema = z.object({
 async function findProposal(slug: string) {
   return prisma.proposal.findUnique({
     where: { slug },
-    select: { id: true, content: true },
+    select: {
+      id: true,
+      title: true,
+      content: true,
+      client: { select: { name: true, company: true } },
+    },
   });
 }
 
@@ -90,6 +96,23 @@ export async function POST(
       visibility: "CLIENT",
     },
   });
+
+  // Only client comments notify — the owner already knows about their own.
+  after(() =>
+    notifyClientComment(
+      {
+        id: proposal.id,
+        title: proposal.title,
+        clientLabel: proposal.client?.company ?? proposal.client?.name ?? null,
+      },
+      {
+        authorName: parsed.data.authorName,
+        sectionTitle: sectionTitleFor(content.sections, parsed.data.sectionId),
+        body: parsed.data.body,
+        isReply: Boolean(parsed.data.parentId),
+      }
+    )
+  );
 
   return NextResponse.json({
     ok: true,

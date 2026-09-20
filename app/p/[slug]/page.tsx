@@ -106,10 +106,10 @@ export default async function PublicProposalPage({ params, searchParams }: PageP
         </div>
       ) : null}
 
-      <ProposalToolbar companyName={theme.companyName ?? proposal.client?.company ?? undefined} />
+      <ProposalToolbar />
 
       {isExpired && !finalized ? (
-        <div className="border-b border-rule bg-tint px-6 py-4 text-center text-sm text-ink-soft">
+        <div className="border-b border-rule bg-paper-sunk px-6 py-4 text-center text-sm text-ink-soft">
           This proposal expired on{" "}
           {proposal.expiresAt!.toLocaleDateString("en-US", {
             year: "numeric",
@@ -160,10 +160,9 @@ export default async function PublicProposalPage({ params, searchParams }: PageP
         </CommentsProvider>
       </main>
 
-      <footer className="border-t border-rule bg-surface px-6 py-10 text-center">
+      <footer className="border-t border-rule bg-paper px-6 py-10 text-center">
         <p className="text-sm text-ink-faint">
-          {theme.companyName ? `${theme.companyName} · ` : ""}
-          {proposal.title}
+          {theme.companyName ?? proposal.title}
         </p>
       </footer>
 

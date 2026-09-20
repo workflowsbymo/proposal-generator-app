@@ -35,7 +35,7 @@ export function ProposalActions({
     <div className="flex flex-wrap items-center gap-2.5">
       <Link
         href={`/dashboard/proposals/${proposalId}/edit`}
-        className="rounded-full border border-rule-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-tint"
+        className="rounded-full border border-rule-strong bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-sunk"
       >
         Edit sections
       </Link>
@@ -43,7 +43,7 @@ export function ProposalActions({
       <Link
         href={previewUrl}
         target="_blank"
-        className="rounded-full border border-rule-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-tint"
+        className="rounded-full border border-rule-strong bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-sunk"
       >
         Preview
       </Link>
@@ -64,7 +64,7 @@ export function ProposalActions({
           type="button"
           disabled={pending}
           onClick={() => run(() => markAsAccepted(proposalId))}
-          className="rounded-full border border-rule-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-tint disabled:opacity-40"
+          className="rounded-full border border-rule-strong bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-sunk disabled:opacity-40"
         >
           Mark accepted
         </button>
@@ -75,7 +75,7 @@ export function ProposalActions({
           type="button"
           disabled={pending}
           onClick={() => run(() => reopenProposal(proposalId))}
-          className="rounded-full border border-rule-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-tint disabled:opacity-40"
+          className="rounded-full border border-rule-strong bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-sunk disabled:opacity-40"
         >
           Reopen
         </button>
@@ -85,19 +85,19 @@ export function ProposalActions({
         type="button"
         disabled={pending}
         onClick={() => run(() => duplicateProposal(proposalId))}
-        className="rounded-full border border-rule-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-tint disabled:opacity-40"
+        className="rounded-full border border-rule-strong bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-sunk disabled:opacity-40"
       >
         Duplicate
       </button>
 
       {confirmingDelete ? (
-        <span className="flex items-center gap-2 rounded-full border border-[#fecaca] bg-[#fef2f2] px-3 py-1.5 text-sm">
-          <span className="text-[#b91c1c]">Delete permanently?</span>
+        <span className="flex items-center gap-2 rounded-full border border-[#fecaca] notice-error px-3 py-1.5 text-sm">
+          <span className="">Delete permanently?</span>
           <button
             type="button"
             disabled={pending}
             onClick={() => run(() => deleteProposal(proposalId))}
-            className="font-medium text-[#b91c1c] underline underline-offset-2 disabled:opacity-40"
+            className="font-medium  underline underline-offset-2 disabled:opacity-40"
           >
             Yes
           </button>
@@ -113,7 +113,7 @@ export function ProposalActions({
         <button
           type="button"
           onClick={() => setConfirmingDelete(true)}
-          className="rounded-full px-3 py-2 text-sm text-ink-faint transition-colors hover:text-[#b91c1c]"
+          className="rounded-full px-3 py-2 text-sm text-ink-faint transition-colors hover:"
         >
           Delete
         </button>

@@ -54,14 +54,14 @@ export default async function EditProposalPage({ params }: PageProps) {
         <Link
           href={`/p/${proposal.slug}?preview=1`}
           target="_blank"
-          className="shrink-0 rounded-full border border-rule-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-tint"
+          className="shrink-0 rounded-full border border-rule-strong bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-sunk"
         >
           Preview
         </Link>
       </div>
 
       {isFinalized ? (
-        <p className="mb-6 rounded-xl bg-[#fffbeb] px-4 py-3 text-sm text-[#92400e]">
+        <p className="mb-6 rounded-xl notice-warn px-4 py-3 text-sm ">
           This proposal has already been{" "}
           {proposal.status === "ACCEPTED" ? "signed" : "declined"}. Edits are still allowed and go
           live immediately — the client will see the changed document at the same link.
