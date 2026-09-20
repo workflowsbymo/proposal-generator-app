@@ -45,7 +45,7 @@ export function SignatureBlockSection({
 
   if (outcome === "accepted") {
     return (
-      <SectionShell id={section.id} type={section.type} tone="tint">
+      <SectionShell id={section.id} type={section.type} tone="sunk">
         <AcceptedCard signature={existingSignature} typedName={name} />
       </SectionShell>
     );
@@ -53,8 +53,8 @@ export function SignatureBlockSection({
 
   if (outcome === "declined") {
     return (
-      <SectionShell id={section.id} type={section.type} tone="tint">
-        <div className="rounded-xl border border-rule bg-surface p-8 text-center">
+      <SectionShell id={section.id} type={section.type} tone="sunk">
+        <div className="border-t border-rule-strong pt-8">
           <h2 className="text-lg font-semibold text-ink">Proposal declined</h2>
           <p className="mt-2 text-ink-soft">
             Thanks for letting us know. We&apos;ll follow up if there&apos;s anything we can adjust.
@@ -66,8 +66,8 @@ export function SignatureBlockSection({
 
   if (signingClosed) {
     return (
-      <SectionShell id={section.id} type={section.type} tone="tint">
-        <div className="rounded-xl border border-rule bg-surface p-8 text-center">
+      <SectionShell id={section.id} type={section.type} tone="sunk">
+        <div className="border-t border-rule-strong pt-8">
           <h2 className="text-lg font-semibold text-ink">Signing is closed</h2>
           <p className="mt-2 text-ink-soft">
             This proposal has expired. Get in touch and we&apos;ll send you an updated version.
@@ -150,11 +150,11 @@ export function SignatureBlockSection({
   }
 
   return (
-    <SectionShell id={section.id} type={section.type} tone="tint">
+    <SectionShell id={section.id} type={section.type} tone="sunk">
       <SectionHeading>{section.heading ?? "Accept this proposal"}</SectionHeading>
       {section.intro ? <Markdown className="mb-10">{section.intro}</Markdown> : null}
 
-      <div className="rounded-xl border border-rule bg-surface p-6 sm:p-8">
+      <div className="border-t border-rule-strong pt-8">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Full name">
             <input
@@ -194,7 +194,7 @@ export function SignatureBlockSection({
         </label>
 
         {error ? (
-          <p className="mt-5 rounded-lg bg-[#fef2f2] px-4 py-3 text-sm text-[#b91c1c]">{error}</p>
+          <p className="mt-5 rounded-lg notice-error px-4 py-3 text-sm ">{error}</p>
         ) : null}
 
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -202,7 +202,7 @@ export function SignatureBlockSection({
             type="button"
             onClick={accept}
             disabled={!canSubmit}
-            className="rounded-full bg-accent px-7 py-3 font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-sm bg-accent px-8 py-3.5 font-serif text-[length:var(--text-lead)] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting ? "Submitting…" : "Accept & sign"}
           </button>
@@ -232,7 +232,7 @@ export function SignatureBlockSection({
               type="button"
               onClick={decline}
               disabled={submitting}
-              className="mt-4 rounded-full border border-rule-strong px-6 py-2.5 text-sm font-medium text-ink hover:bg-tint disabled:opacity-40"
+              className="mt-4 rounded-full border border-rule-strong px-6 py-2.5 text-sm font-medium text-ink hover:bg-paper-sunk disabled:opacity-40"
             >
               Confirm decline
             </button>
@@ -254,13 +254,13 @@ function AcceptedCard({
   const signedAt = signature?.createdAt ? new Date(signature.createdAt) : new Date();
 
   return (
-    <div className="rounded-xl border border-rule bg-surface p-8">
+    <div className="rounded-xl border border-rule bg-paper p-8">
       <div className="flex items-center gap-3">
         <span
           aria-hidden
           className="flex h-8 w-8 items-center justify-center rounded-full bg-[#dcfce7]"
         >
-          <svg viewBox="0 0 12 12" className="h-4 w-4 text-[#15803d]" fill="none">
+          <svg viewBox="0 0 12 12" className="h-4 w-4 " fill="none">
             <path
               d="M2.5 6.2l2.2 2.2 4.8-4.8"
               stroke="currentColor"

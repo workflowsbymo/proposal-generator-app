@@ -55,8 +55,9 @@ function RenderSection({
     case "cover":
       return <CoverSection section={section} theme={context.theme} />;
     case "rich_text":
-      // Alternating tone keeps consecutive text sections from merging visually.
-      return <RichTextSection section={section} tone={index % 2 === 0 ? "default" : "tint"} />;
+      // Hairline rules separate consecutive narrative sections; alternating
+      // background bands are reserved for the two decision points.
+      return <RichTextSection section={section} />;
     case "feature_grid":
       return <FeatureGridSection section={section} />;
     case "scope_of_work":

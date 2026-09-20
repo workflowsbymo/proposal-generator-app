@@ -1,84 +1,97 @@
 @import "tailwindcss";
 
+/**
+ * A proposal is business correspondence, not a SaaS dashboard. The palette is
+ * warm paper and warm ink with a single leather accent spent on the two
+ * decision points — the price and the signature. Hairlines do the dividing;
+ * nothing floats on a shadow.
+ */
 @theme {
-  --color-ink: #14181f;
-  --color-ink-soft: #4a5261;
-  --color-ink-faint: #79818f;
-  --color-rule: #e3e1dc;
-  --color-rule-strong: #cdcac3;
-  --color-surface: #ffffff;
-  --color-tint: #faf9f7;
-  --color-accent: #2563eb;
+  /* Surfaces */
+  --color-paper: #faf8f4;
+  --color-paper-sunk: #f3efe7;
 
-  /* Data-viz roles: single sequential blue ramp (magnitude), recessive chrome. */
-  --color-viz-fill: #2a78d6;
-  --color-viz-track: #cde2fb;
-  --color-viz-muted: #898781;
-  --color-viz-baseline: #c3c2b7;
+  /* Ink, stepped on the same warm hue so nothing reads cold */
+  --color-ink: #2b2620;
+  --color-ink-soft: #5a5148;
+  --color-ink-faint: #8a8078;
 
-  --color-status-draft: #6b7280;
-  --color-status-sent: #2563eb;
-  --color-status-viewed: #7c3aed;
-  --color-status-accepted: #15803d;
-  --color-status-declined: #b91c1c;
+  /* Accent: muted leather ochre. Signature, total, links. Nothing else. */
+  --color-accent: #8b6f47;
+  --color-accent-deep: #6f583a;
+
+  /* States */
+  --color-sage: #4a5d52;
+  --color-brick: #b54a3f;
+
+  /* One hairline tone */
+  --color-rule: #e8e2d6;
+  --color-rule-strong: #d8d0c0;
+
+  /* Type scale, 17px base on a 1.25 ratio */
+  --text-meta: 0.8125rem; /* 13 */
+  --text-small: 0.9375rem; /* 15 */
+  --text-body: 1.0625rem; /* 17 */
+  --text-lead: 1.3125rem; /* 21 */
+  --text-h3: 1.6875rem; /* 27 */
+  --text-h2: 2.0625rem; /* 33 */
+  --text-figure: 2.625rem; /* 42 */
+  --text-display: 3.25rem; /* 52 */
+
+  --font-serif: var(--font-serif-family), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* next/font injects --font-serif / --font-sans; alias them so @theme can wrap
+   each in a fallback stack without a name collision. */
+:root {
+  --font-serif-family: var(--font-serif);
+  --font-sans-family: var(--font-sans);
 }
 
 html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Proposal typefaces. Preferred face first, then a close, widely-installed
-   fallback — so a proposal looks deliberate even where the font isn't present. */
-.ff-sans {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-}
-
-.ff-lora {
-  font-family: Lora, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-}
-
-.ff-playfair {
-  font-family: "Playfair Display", Didot, "Times New Roman", Georgia, serif;
-}
-
-.ff-slab {
-  font-family: "Roboto Slab", Rockwell, "Bookman Old Style", Georgia, serif;
-}
-
 body {
-  background: var(--color-surface);
+  background: var(--color-paper);
   color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Accent-derived surfaces, so one theme colour yields a coherent set of tints. */
-.accent-wash {
-  background-color: color-mix(in srgb, var(--color-accent) 7%, white);
+/* Headings are the serif's only job. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
 }
 
-.accent-wash-strong {
-  background-color: color-mix(in srgb, var(--color-accent) 14%, white);
+/* Figures align in columns; large standalone numbers use proportional figures. */
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
-.accent-border {
-  border-color: color-mix(in srgb, var(--color-accent) 30%, white);
-}
-
-.accent-ink {
-  color: color-mix(in srgb, var(--color-accent) 78%, black);
-}
-
-/* Long-form markdown blocks (about, terms, custom rich text). */
+/* ---------------------------------------------------------------------------
+   Long-form proposal prose. Measure held under 80 characters.
+   --------------------------------------------------------------------------- */
 .prose-proposal {
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: var(--text-body);
+  line-height: 1.7;
   color: var(--color-ink-soft);
+  max-width: 68ch;
 }
 
 .prose-proposal > * + * {
-  margin-top: 1.1em;
+  margin-top: 1.15em;
 }
 
 .prose-proposal strong {
@@ -86,35 +99,16 @@ body {
   font-weight: 600;
 }
 
-.prose-proposal em {
-  font-style: italic;
-}
-
 .prose-proposal a {
-  color: var(--color-accent);
+  color: var(--color-accent-deep);
   text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.prose-proposal h2,
-.prose-proposal h3 {
-  color: var(--color-ink);
-  font-weight: 600;
-  line-height: 1.3;
-  margin-top: 1.8em;
-}
-
-.prose-proposal h2 {
-  font-size: 1.35rem;
-}
-
-.prose-proposal h3 {
-  font-size: 1.15rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
 }
 
 .prose-proposal ul,
 .prose-proposal ol {
-  padding-left: 1.4em;
+  padding-left: 1.3em;
 }
 
 .prose-proposal ul {
@@ -126,7 +120,7 @@ body {
 }
 
 .prose-proposal li + li {
-  margin-top: 0.4em;
+  margin-top: 0.45em;
 }
 
 .prose-proposal li::marker {
@@ -134,28 +128,66 @@ body {
 }
 
 .prose-proposal blockquote {
-  border-left: 2px solid var(--color-accent);
-  padding-left: 1.1em;
+  border-left: 1px solid var(--color-rule-strong);
+  padding-left: 1.2em;
   font-style: italic;
+  color: var(--color-ink-soft);
 }
 
 .prose-proposal hr {
-  border-color: var(--color-rule);
-  margin-block: 2em;
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  margin-block: 2.2em;
 }
 
-.prose-proposal code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9em;
-  background: var(--color-tint);
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
+/* ---------------------------------------------------------------------------
+   Semantic notices. Each carries its own ink so callers never hand-pick a hex.
+   --------------------------------------------------------------------------- */
+.notice-error {
+  background-color: color-mix(in srgb, var(--color-brick) 9%, var(--color-paper));
+  color: color-mix(in srgb, var(--color-brick) 88%, black);
 }
 
-/* Print / Save-as-PDF. Interactive chrome disappears; sections stay whole. */
+.notice-success {
+  background-color: color-mix(in srgb, var(--color-sage) 11%, var(--color-paper));
+  color: color-mix(in srgb, var(--color-sage) 85%, black);
+}
+
+.notice-warn {
+  background-color: color-mix(in srgb, var(--color-accent) 11%, var(--color-paper));
+  color: var(--color-accent-deep);
+}
+
+.notice-neutral {
+  background-color: var(--color-paper-sunk);
+  color: var(--color-ink-soft);
+}
+
+/* A restrained accent tint, for the pricing total band only. */
+.accent-band {
+  background-color: color-mix(in srgb, var(--color-accent) 7%, var(--color-paper));
+}
+
+/* ---------------------------------------------------------------------------
+   Client-visible comments: margin notes on a document, not chat bubbles.
+   --------------------------------------------------------------------------- */
+.margin-note {
+  border-left: 1px solid var(--color-rule-strong);
+  padding-left: 1.1rem;
+}
+
+.margin-note-attribution {
+  font-size: var(--text-meta);
+  font-style: italic;
+  color: var(--color-ink-faint);
+}
+
+/* ---------------------------------------------------------------------------
+   Print / Save as PDF
+   --------------------------------------------------------------------------- */
 @media print {
   @page {
-    margin: 16mm 14mm;
+    margin: 18mm 16mm;
   }
 
   html,
@@ -170,11 +202,6 @@ body {
   .print-block {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-
-  .print-page-break {
-    break-after: page;
-    page-break-after: always;
   }
 
   .proposal-section {

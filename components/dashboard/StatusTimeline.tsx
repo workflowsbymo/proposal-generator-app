@@ -23,7 +23,7 @@ export function StatusTimeline({
   ];
 
   return (
-    <section className="rounded-2xl border border-rule bg-surface p-6">
+    <section className="rounded-2xl border border-rule bg-paper p-6">
       <h2 className="font-semibold text-ink">Progress</h2>
       <ol className="mt-5 grid gap-5 sm:grid-cols-4">
         {steps.map((step) => {

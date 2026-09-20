@@ -4,7 +4,7 @@ import { SectionHeading, SectionShell } from "./SectionShell";
 
 export function CaseStudiesSection({ section }: { section: CaseStudiesSectionData }) {
   return (
-    <SectionShell id={section.id} type={section.type} tone="tint" width="wide">
+    <SectionShell id={section.id} type={section.type} tone="sunk" width="wide">
       <SectionHeading>{section.heading}</SectionHeading>
       {section.intro ? <Markdown className="mb-12 max-w-[44rem]">{section.intro}</Markdown> : null}
 
@@ -12,7 +12,7 @@ export function CaseStudiesSection({ section }: { section: CaseStudiesSectionDat
         {section.cases.map((entry) => (
           <article
             key={entry.id}
-            className="rounded-xl border border-rule bg-surface p-7 sm:p-8"
+            className="rounded-xl border border-rule bg-paper p-7 sm:p-8"
           >
             <div className="flex flex-wrap items-start justify-between gap-6">
               <h3 className="text-lg font-semibold text-ink">{entry.client}</h3>

@@ -9,7 +9,7 @@ export function SectionEngagement({ sections }: { sections: SectionEngagementDat
   const anyEngagement = sections.some((section) => section.totalMs > 0);
 
   return (
-    <section className="rounded-2xl border border-rule bg-surface p-6">
+    <section className="rounded-2xl border border-rule bg-paper p-6">
       <header className="mb-1">
         <h2 className="font-semibold text-ink">Attention by section</h2>
         <p className="mt-1 text-sm text-ink-faint">
@@ -43,7 +43,7 @@ export function SectionEngagement({ sections }: { sections: SectionEngagementDat
           })}
         </ul>
       ) : (
-        <p className="mt-6 rounded-lg bg-tint px-4 py-6 text-center text-sm text-ink-faint">
+        <p className="mt-6 rounded-lg bg-paper-sunk px-4 py-6 text-center text-sm text-ink-faint">
           No section engagement yet. This fills in once the client opens the proposal.
         </p>
       )}

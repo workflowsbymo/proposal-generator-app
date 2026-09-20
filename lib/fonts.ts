@@ -1,23 +1,25 @@
-import type { Theme } from "./schema/theme";
+import { Fraunces, Inter } from "next/font/google";
 
 /**
- * Font stacks are plain CSS (see globals.css) rather than next/font, so
- * rendering never depends on fetching font files at build time. Each stack
- * names the preferred face first and degrades to a similar widely-installed one.
+ * Two families, no more. Fraunces carries headings — it has the weight and
+ * slight letterpress character of a letterhead. Inter carries body copy, UI
+ * and figures.
+ *
+ * The proposal theme's `fontFamily` field is deliberately ignored for
+ * rendering: a per-proposal typeface picker would put a third and fourth
+ * family on the page. The field stays in the schema so stored proposals keep
+ * validating.
  */
-export const appFontClass = "ff-sans";
+export const serifFont = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-serif",
+});
 
-export function fontClassFor(fontFamily: Theme["fontFamily"]): string {
-  switch (fontFamily) {
-    case "lora":
-      return "ff-lora";
-    case "playfair":
-      return "ff-playfair";
-    case "roboto_slab":
-      return "ff-slab";
-    case "system":
-    case "inter":
-    default:
-      return "ff-sans";
-  }
-}
+export const sansFont = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+export const fontVariables = `${serifFont.variable} ${sansFont.variable}`;

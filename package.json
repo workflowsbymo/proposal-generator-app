@@ -38,6 +38,7 @@
     "react-markdown": "^10.1.0",
     "recharts": "^3.10.1",
     "remark-gfm": "^4.0.1",
+    "resend": "^6.28.1",
     "signature_pad": "^5.1.4",
     "slugify": "^1.6.9",
     "stripe": "^22.6.2",

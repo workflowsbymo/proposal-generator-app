@@ -98,7 +98,7 @@ export function SectionEditor({
       </div>
 
       {save.status === "error" && save.message ? (
-        <p className="mb-5 whitespace-pre-wrap rounded-xl bg-[#fef2f2] px-4 py-3 text-sm text-[#b91c1c]">
+        <p className="mb-5 whitespace-pre-wrap rounded-xl notice-error px-4 py-3 text-sm ">
           {save.message}
         </p>
       ) : null}
@@ -129,7 +129,7 @@ export function SectionEditor({
                   setDragIndex(null);
                   setDropIndex(null);
                 }}
-                className={`rounded-xl border bg-surface transition-colors ${
+                className={`rounded-xl border bg-paper transition-colors ${
                   isDropTarget ? "border-accent" : "border-rule"
                 } ${isDragging ? "opacity-50" : ""}`}
               >
@@ -180,14 +180,14 @@ export function SectionEditor({
                       onClick={() =>
                         setRewritingId((current) => (current === section.id ? null : section.id))
                       }
-                      className="ml-1 rounded-full border border-rule-strong px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-tint"
+                      className="ml-1 rounded-full border border-rule-strong px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-paper-sunk"
                     >
                       Rewrite with AI
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmingRemove(section.id)}
-                      className="rounded-full px-2.5 py-1.5 text-xs text-ink-faint transition-colors hover:text-[#b91c1c]"
+                      className="rounded-full px-2.5 py-1.5 text-xs text-ink-faint transition-colors hover:"
                     >
                       Remove
                     </button>
@@ -195,8 +195,8 @@ export function SectionEditor({
                 </div>
 
                 {confirmingRemove === section.id ? (
-                  <div className="border-t border-[#fecaca] bg-[#fef2f2] px-4 py-3">
-                    <p className="text-sm text-[#b91c1c]">
+                  <div className="border-t border-[#fecaca] notice-error px-4 py-3">
+                    <p className="text-sm ">
                       Remove “{sectionTitle(section)}”? The client sees this change immediately,
                       including on a proposal they&apos;ve already opened or signed.
                     </p>
@@ -279,7 +279,7 @@ function IconButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="h-7 w-7 rounded-full text-ink-faint transition-colors hover:bg-tint hover:text-ink disabled:opacity-25 disabled:hover:bg-transparent"
+      className="h-7 w-7 rounded-full text-ink-faint transition-colors hover:bg-paper-sunk hover:text-ink disabled:opacity-25 disabled:hover:bg-transparent"
     >
       {children}
     </button>
@@ -291,10 +291,10 @@ function SaveIndicator({ state }: { state: SaveState }) {
     return <span className="text-sm text-ink-faint">Saving…</span>;
   }
   if (state.status === "saved") {
-    return <span className="text-sm text-[#15803d]">Saved</span>;
+    return <span className="text-sm ">Saved</span>;
   }
   if (state.status === "error") {
-    return <span className="text-sm text-[#b91c1c]">Not saved</span>;
+    return <span className="text-sm ">Not saved</span>;
   }
   return null;
 }

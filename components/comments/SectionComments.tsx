@@ -23,7 +23,7 @@ export function SectionComments({ sectionId }: { sectionId: string }) {
       <button
         type="button"
         onClick={() => setOpenSectionId(isOpen ? null : sectionId)}
-        className="inline-flex items-center gap-2 rounded-full border border-rule-strong bg-surface px-3.5 py-1.5 text-sm text-ink-soft transition-colors hover:bg-tint"
+        className="inline-flex items-center gap-2 text-[length:var(--text-meta)] italic text-ink-faint underline-offset-4 transition-colors hover:text-ink hover:underline"
       >
         <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor">
           <path
@@ -40,7 +40,7 @@ export function SectionComments({ sectionId }: { sectionId: string }) {
       </button>
 
       {isOpen ? (
-        <div className="mt-4 rounded-xl border border-rule bg-surface p-5">
+        <div className="margin-note mt-5">
           {sectionThreads.length ? (
             <ul className="mb-5 space-y-4">
               {sectionThreads.map((thread) => (
@@ -72,14 +72,12 @@ function Thread({ thread, sectionId }: { thread: CommentView; sectionId: string 
 
   return (
     <div
-      className={`rounded-lg border p-4 transition-opacity ${
-        resolved ? "border-rule bg-tint opacity-70" : "border-rule bg-surface"
-      }`}
+      className={`transition-opacity ${resolved ? "opacity-60" : ""}`}
     >
       <CommentBody comment={thread} />
 
       {thread.replies.length ? (
-        <ul className="mt-4 space-y-3 border-l-2 border-rule pl-4">
+        <ul className="mt-4 space-y-3 border-l border-rule pl-4">
           {thread.replies.map((reply) => (
             <li key={reply.id}>
               <CommentBody comment={reply} />
@@ -108,7 +106,7 @@ function Thread({ thread, sectionId }: { thread: CommentView; sectionId: string 
         ) : null}
 
         {resolved ? (
-          <span className="rounded-full bg-[#f0fdf4] px-2 py-0.5 text-xs font-medium text-[#15803d]">
+          <span className="notice-success rounded-sm px-1.5 py-0.5 text-[length:var(--text-meta)] font-medium">
             Resolved
           </span>
         ) : null}
@@ -138,18 +136,16 @@ function CommentBody({ comment }: { comment: CommentView }) {
     <div>
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium text-ink">{comment.authorName}</span>
-        <span className="text-xs text-ink-faint">
-          {comment.authorType === "OWNER" ? "you" : "client"}
-        </span>
+        <span className="margin-note-attribution">{comment.authorType === "OWNER" ? "you" : "client"}</span>
         {/* Internal badges only ever render on the dashboard — the client
             payload contains no internal comments at all. */}
         {audience === "owner" ? (
           isInternal ? (
-            <span className="rounded-full bg-[#fffbeb] px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#92400e]">
+            <span className="notice-warn rounded-sm px-1.5 py-0.5 text-[length:var(--text-meta)] font-medium">
               Internal note
             </span>
           ) : (
-            <span className="rounded-full bg-[#eff6ff] px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#1d4ed8]">
+            <span className="notice-neutral rounded-sm px-1.5 py-0.5 text-[length:var(--text-meta)] font-medium">
               Visible to client
             </span>
           )
@@ -228,7 +224,7 @@ function Composer({
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="w-full rounded-lg border border-rule-strong bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
+            className="w-full rounded-lg border border-rule-strong bg-paper px-3 py-2 text-sm outline-none focus:border-accent"
           />
         </label>
       ) : null}
@@ -238,7 +234,7 @@ function Composer({
         onChange={(event) => setBody(event.target.value)}
         rows={3}
         placeholder={parentId ? "Write a reply…" : "Add a comment about this section…"}
-        className="w-full rounded-lg border border-rule-strong bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
+        className="w-full rounded-lg border border-rule-strong bg-paper px-3 py-2 text-sm outline-none focus:border-accent"
       />
 
       {audience === "owner" ? (
@@ -267,7 +263,7 @@ function Composer({
       ) : null}
 
       {error ? (
-        <p className="mt-3 rounded-lg bg-[#fef2f2] px-3 py-2 text-sm text-[#b91c1c]">{error}</p>
+        <p className="mt-3 rounded-lg notice-error px-3 py-2 text-sm ">{error}</p>
       ) : null}
 
       <div className="mt-3 flex items-center gap-3">
@@ -306,7 +302,7 @@ function VisibilityOption({
       onClick={onSelect}
       aria-pressed={selected}
       className={`rounded-lg border px-3 py-2 text-left transition-colors ${
-        selected ? "border-ink bg-ink/[0.04]" : "border-rule-strong hover:bg-tint"
+        selected ? "border-ink bg-ink/[0.04]" : "border-rule-strong hover:bg-paper-sunk"
       }`}
     >
       <span className="block text-sm font-medium text-ink">{label}</span>

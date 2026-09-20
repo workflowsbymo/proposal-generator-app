@@ -45,7 +45,7 @@ export function LoginForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-2xl border border-rule bg-surface p-7 shadow-[0_1px_2px_rgba(20,24,31,0.04)]"
+      className="rounded-2xl border border-rule bg-paper p-7 shadow-[0_1px_2px_rgba(20,24,31,0.04)]"
     >
       <label className="block">
         <span className="mb-2 block text-sm font-medium text-ink-soft">Email</span>
@@ -73,7 +73,7 @@ export function LoginForm() {
       </label>
 
       {error ? (
-        <p className="mt-5 rounded-lg bg-[#fef2f2] px-4 py-3 text-sm text-[#b91c1c]">{error}</p>
+        <p className="mt-5 rounded-lg notice-error px-4 py-3 text-sm ">{error}</p>
       ) : null}
 
       <button

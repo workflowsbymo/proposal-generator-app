@@ -66,7 +66,7 @@ export function BrandingForm({ branding }: { branding: Branding }) {
                 name="accentColor"
                 type="color"
                 defaultValue={branding.accentColor}
-                className="h-11 w-14 cursor-pointer rounded-lg border border-rule-strong bg-surface p-1"
+                className="h-11 w-14 cursor-pointer rounded-lg border border-rule-strong bg-paper p-1"
               />
               <span className="text-sm text-ink-faint">
                 Used for headings, totals and buttons
@@ -110,10 +110,10 @@ export function BrandingForm({ branding }: { branding: Branding }) {
       </Card>
 
       {state?.error ? (
-        <p className="rounded-xl bg-[#fef2f2] px-4 py-3 text-sm text-[#b91c1c]">{state.error}</p>
+        <p className="rounded-xl notice-error px-4 py-3 text-sm ">{state.error}</p>
       ) : null}
       {state?.ok ? (
-        <p className="rounded-xl bg-[#f0fdf4] px-4 py-3 text-sm text-[#15803d]">Settings saved.</p>
+        <p className="rounded-xl notice-success px-4 py-3 text-sm ">Settings saved.</p>
       ) : null}
 
       <div className="flex justify-end">
@@ -130,11 +130,11 @@ export function BrandingForm({ branding }: { branding: Branding }) {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-rule-strong bg-surface px-3.5 py-2.5 text-ink outline-none transition-colors focus:border-ink";
+  "w-full rounded-lg border border-rule-strong bg-paper px-3.5 py-2.5 text-ink outline-none transition-colors focus:border-ink";
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-rule bg-surface p-6">
+    <section className="rounded-2xl border border-rule bg-paper p-6">
       <h2 className="mb-5 font-semibold text-ink">{title}</h2>
       <div className="space-y-5">{children}</div>
     </section>

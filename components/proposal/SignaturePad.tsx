@@ -105,7 +105,7 @@ export function SignaturePad({
 
   return (
     <div>
-      <div className="relative rounded-lg border border-rule-strong bg-surface">
+      <div className="relative rounded-lg border border-rule-strong bg-paper">
         <canvas
           ref={canvasRef}
           className="h-[150px] w-full touch-none rounded-lg"

@@ -41,7 +41,7 @@ export function PricingTableSection({
       <SectionHeading>{section.heading}</SectionHeading>
       {section.intro ? <Markdown className="mb-10 max-w-[44rem]">{section.intro}</Markdown> : null}
 
-      <div className="overflow-hidden rounded-xl border border-rule">
+      <div className="border-y border-rule-strong">
         <ul className="divide-y divide-rule">
           {section.items.map((item) => {
             const included = !item.optional || selectedIds.includes(item.id);
@@ -51,7 +51,7 @@ export function PricingTableSection({
               <li
                 key={item.id}
                 className={`flex items-start gap-4 p-5 sm:gap-5 sm:p-6 ${
-                  included ? "" : "bg-tint"
+                  included ? "" : "bg-paper-sunk"
                 }`}
               >
                 {item.optional ? (
@@ -64,17 +64,9 @@ export function PricingTableSection({
                     className="mt-1 h-[18px] w-[18px] shrink-0 cursor-pointer accent-[var(--color-accent)] disabled:cursor-default"
                   />
                 ) : (
-                  <span aria-hidden className="mt-2 h-[18px] w-[18px] shrink-0">
-                    <svg viewBox="0 0 12 12" className="h-3 w-3 text-ink-faint" fill="none">
-                      <path
-                        d="M2.5 6.2l2.2 2.2 4.8-4.8"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
+                  // Fixed items get no marker. A tick here looked like a
+                  // checkbox the client could clear, but it isn't one.
+                  <span aria-hidden className="h-[18px] w-[18px] shrink-0" />
                 )}
 
                 <div className="min-w-0 flex-1">
@@ -87,8 +79,8 @@ export function PricingTableSection({
                       {item.name}
                     </p>
                     {item.optional ? (
-                      <span className="rounded-full border border-rule px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-[0.1em] text-ink-faint">
-                        Optional
+                      <span className="text-[length:var(--text-meta)] italic text-ink-faint">
+                        optional
                       </span>
                     ) : null}
                   </div>
@@ -98,14 +90,14 @@ export function PricingTableSection({
                     </p>
                   ) : null}
                   {item.quantity !== 1 ? (
-                    <p className="mt-2 text-sm tabular-nums text-ink-faint">
+                    <p className="mt-2 text-sm tnum text-ink-faint">
                       {item.quantity} {item.unitLabel ?? "×"} {formatMoney(item.unitPrice, currency)}
                     </p>
                   ) : null}
                 </div>
 
                 <p
-                  className={`shrink-0 pt-0.5 text-right font-semibold tabular-nums ${
+                  className={`shrink-0 pt-0.5 text-right font-semibold tnum ${
                     included ? "text-ink" : "text-ink-faint line-through"
                   }`}
                 >
@@ -116,24 +108,32 @@ export function PricingTableSection({
           })}
         </ul>
 
-        <div className="accent-wash border-t border-rule px-5 py-6 sm:px-6">
-          <dl className="ml-auto max-w-[22rem] space-y-2.5 text-[0.95rem]">
-            <TotalRow label="Subtotal" value={formatMoney(shown.subtotal, currency)} />
-            {shown.discountAmount > 0 ? (
-              <TotalRow
-                label={section.discount?.label ?? "Discount"}
-                value={`− ${formatMoney(shown.discountAmount, currency)}`}
-              />
-            ) : null}
-            {shown.taxAmount > 0 ? (
-              <TotalRow
-                label={section.taxLabel ?? "Tax"}
-                value={formatMoney(shown.taxAmount, currency)}
-              />
-            ) : null}
-            <div className="flex items-baseline justify-between gap-6 border-t border-[color-mix(in_srgb,var(--color-accent)_25%,white)] pt-3">
-              <dt className="font-semibold text-ink">Total</dt>
-              <dd className="text-xl font-semibold tabular-nums accent-ink">
+        {/* The total is a decision point, so it carries real typographic
+            weight — serif, large, and the only accent-coloured figure here. */}
+        <div className="border-t border-rule-strong px-5 py-7 sm:px-6">
+          {/* Adjustments stay in the narrow right column; the total spans the
+              full width like the total line on an invoice, so the figure has
+              the whole measure behind it instead of floating in a gutter. */}
+          <dl className="text-[length:var(--text-small)]">
+            <div className="ml-auto max-w-[22rem] space-y-2.5">
+              <TotalRow label="Subtotal" value={formatMoney(shown.subtotal, currency)} />
+              {shown.discountAmount > 0 ? (
+                <TotalRow
+                  label={section.discount?.label ?? "Discount"}
+                  value={`− ${formatMoney(shown.discountAmount, currency)}`}
+                />
+              ) : null}
+              {shown.taxAmount > 0 ? (
+                <TotalRow
+                  label={section.taxLabel ?? "Tax"}
+                  value={formatMoney(shown.taxAmount, currency)}
+                />
+              ) : null}
+            </div>
+
+            <div className="mt-6 flex items-baseline justify-between gap-6 border-t border-rule pt-6">
+              <dt className="font-serif text-[length:var(--text-h3)] text-ink">Total</dt>
+              <dd className="font-serif text-[length:var(--text-figure)] leading-none text-accent">
                 {formatMoney(shown.total, currency)}
               </dd>
             </div>
@@ -157,7 +157,7 @@ function TotalRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-6">
       <dt className="text-ink-soft">{label}</dt>
-      <dd className="tabular-nums text-ink">{value}</dd>
+      <dd className="tnum text-ink">{value}</dd>
     </div>
   );
 }

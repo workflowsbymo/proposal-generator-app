@@ -18,7 +18,7 @@ export default async function ClientsPage() {
 
   if (!clients.length) {
     return (
-      <div className="rounded-2xl border border-rule bg-surface px-8 py-16 text-center">
+      <div className="rounded-2xl border border-rule bg-paper px-8 py-16 text-center">
         <h1 className="text-lg font-semibold text-ink">No clients yet</h1>
         <p className="mx-auto mt-2 max-w-[28rem] text-[0.95rem] leading-relaxed text-ink-faint">
           Clients are created automatically when you generate a proposal for them.
@@ -44,7 +44,7 @@ export default async function ClientsPage() {
 
       <div className="space-y-4">
         {clients.map((client) => (
-          <section key={client.id} className="rounded-2xl border border-rule bg-surface p-6">
+          <section key={client.id} className="rounded-2xl border border-rule bg-paper p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h2 className="font-semibold text-ink">
@@ -53,7 +53,7 @@ export default async function ClientsPage() {
                 <p className="mt-1 text-sm text-ink-faint">
                   {[client.company ? client.name : null, client.email, client.phone]
                     .filter(Boolean)
-                    .join(" · ") || "No contact details"}
+                    .join(", ") || "No contact details"}
                 </p>
               </div>
               <p className="text-sm text-ink-faint">

@@ -4,7 +4,7 @@ import { SectionHeading, SectionShell } from "./SectionShell";
 
 export function DeliverablesSection({ section }: { section: DeliverablesSectionData }) {
   return (
-    <SectionShell id={section.id} type={section.type} tone="tint">
+    <SectionShell id={section.id} type={section.type} tone="sunk">
       <SectionHeading>{section.heading}</SectionHeading>
       {section.intro ? <Markdown className="mb-10">{section.intro}</Markdown> : null}
 
@@ -13,7 +13,7 @@ export function DeliverablesSection({ section }: { section: DeliverablesSectionD
           <li key={item.id} className="flex gap-4">
             <span
               aria-hidden
-              className="accent-wash-strong mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+              className="mt-[0.4rem] flex h-4 w-4 shrink-0 items-center justify-center"
             >
               <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor">
                 <path

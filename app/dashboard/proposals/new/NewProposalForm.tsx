@@ -67,7 +67,7 @@ export function NewProposalForm() {
 
   if (generating) {
     return (
-      <div className="rounded-2xl border border-rule bg-surface px-8 py-16 text-center">
+      <div className="rounded-2xl border border-rule bg-paper px-8 py-16 text-center">
         <span
           aria-hidden
           className="mx-auto block h-7 w-7 animate-spin rounded-full border-2 border-rule border-t-ink"
@@ -153,7 +153,7 @@ export function NewProposalForm() {
       </Card>
 
       {error ? (
-        <p className="whitespace-pre-wrap rounded-xl bg-[#fef2f2] px-4 py-3 text-sm text-[#b91c1c]">
+        <p className="whitespace-pre-wrap rounded-xl notice-error px-4 py-3 text-sm ">
           {error}
         </p>
       ) : null}
@@ -171,11 +171,11 @@ export function NewProposalForm() {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-rule-strong bg-surface px-3.5 py-2.5 text-ink outline-none transition-colors focus:border-ink";
+  "w-full rounded-lg border border-rule-strong bg-paper px-3.5 py-2.5 text-ink outline-none transition-colors focus:border-ink";
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-rule bg-surface p-6">
+    <section className="rounded-2xl border border-rule bg-paper p-6">
       <h2 className="mb-5 font-semibold text-ink">{title}</h2>
       <div className="space-y-5">{children}</div>
     </section>

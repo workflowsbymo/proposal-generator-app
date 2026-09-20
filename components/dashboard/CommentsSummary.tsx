@@ -15,7 +15,7 @@ export async function CommentsSummary({
 
   if (!threads.length) {
     return (
-      <section className="rounded-2xl border border-rule bg-surface p-6">
+      <section className="rounded-2xl border border-rule bg-paper p-6">
         <h2 className="font-semibold text-ink">Comments</h2>
         <p className="mt-2 text-sm text-ink-faint">
           No comments yet. Open{" "}
@@ -43,7 +43,7 @@ export async function CommentsSummary({
   const internal = threads.filter((thread) => thread.visibility === "INTERNAL").length;
 
   return (
-    <section className="rounded-2xl border border-rule bg-surface p-6">
+    <section className="rounded-2xl border border-rule bg-paper p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="font-semibold text-ink">Comments</h2>
@@ -54,7 +54,7 @@ export async function CommentsSummary({
         </div>
         <Link
           href={`/dashboard/proposals/${proposalId}/edit`}
-          className="rounded-full border border-rule-strong px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-tint"
+          className="rounded-full border border-rule-strong px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper-sunk"
         >
           Open in editor
         </Link>
@@ -67,7 +67,7 @@ export async function CommentsSummary({
               <span className="text-sm font-medium text-ink">{thread.authorName}</span>
               <span className="text-xs text-ink-faint">on {sectionTitle(thread.sectionId)}</span>
               {thread.visibility === "INTERNAL" ? (
-                <span className="rounded-full bg-[#fffbeb] px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#92400e]">
+                <span className="rounded-full notice-warn px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] ">
                   Internal
                 </span>
               ) : (
@@ -76,7 +76,7 @@ export async function CommentsSummary({
                 </span>
               )}
               {thread.resolvedAt ? (
-                <span className="rounded-full bg-[#f0fdf4] px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-[#15803d]">
+                <span className="rounded-full notice-success px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] ">
                   Resolved
                 </span>
               ) : null}

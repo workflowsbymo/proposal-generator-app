@@ -5,7 +5,7 @@ import { PAYMENT_STATUS_LABELS, summarizePayments } from "@/lib/payments";
 export function PaymentsPanel({ payments }: { payments: Payment[] }) {
   if (!payments.length) {
     return (
-      <section className="rounded-2xl border border-rule bg-surface p-6">
+      <section className="rounded-2xl border border-rule bg-paper p-6">
         <h2 className="font-semibold text-ink">Payments</h2>
         <p className="mt-2 text-sm text-ink-faint">
           No payment schedule on this proposal. Add a Payment section in the editor to collect
@@ -18,7 +18,7 @@ export function PaymentsPanel({ payments }: { payments: Payment[] }) {
   const summary = summarizePayments(payments);
 
   return (
-    <section className="rounded-2xl border border-rule bg-surface p-6">
+    <section className="rounded-2xl border border-rule bg-paper p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="font-semibold text-ink">Payments</h2>
@@ -57,9 +57,9 @@ export function PaymentsPanel({ payments }: { payments: Payment[] }) {
               <p
                 className={`mt-0.5 text-sm ${
                   payment.status === "PAID"
-                    ? "text-[#15803d]"
+                    ? ""
                     : payment.status === "FAILED"
-                      ? "text-[#b91c1c]"
+                      ? ""
                       : "text-ink-faint"
                 }`}
               >
@@ -76,15 +76,15 @@ export function PaymentsPanel({ payments }: { payments: Payment[] }) {
 export function PaymentSummaryBadge({ label }: { label: string }) {
   const className =
     label === "Fully paid"
-      ? "bg-[#f0fdf4] text-[#15803d]"
+      ? "notice-success "
       : label === "Partially paid"
-        ? "bg-[#fffbeb] text-[#92400e]"
+        ? "notice-warn "
         : label === "Awaiting payment"
           ? "bg-ink/[0.06] text-ink-soft"
           : "bg-ink/[0.04] text-ink-faint";
 
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${className}`}>
+    <span className={`inline-flex items-center whitespace-nowrap rounded-sm px-2 py-0.5 text-[length:var(--text-meta)] font-medium ${className}`}>
       {label}
     </span>
   );

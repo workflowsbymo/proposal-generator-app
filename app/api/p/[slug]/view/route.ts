@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { z } from "zod";
 import { getRequestIp, getUserAgent } from "@/lib/audit";
 import { prisma } from "@/lib/db";
+import { notifyFirstView } from "@/lib/notifications";
 
 const ViewEventSchema = z.object({
   type: z.enum(["page_view", "section_time", "heartbeat"]),
@@ -37,7 +38,13 @@ export async function POST(
 
   const proposal = await prisma.proposal.findUnique({
     where: { slug },
-    select: { id: true, status: true, firstViewedAt: true },
+    select: {
+      id: true,
+      title: true,
+      status: true,
+      firstViewedAt: true,
+      client: { select: { name: true, company: true } },
+    },
   });
   if (!proposal) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
@@ -61,19 +68,40 @@ export async function POST(
   });
 
   const hasPageView = parsed.data.events.some((event) => event.type === "page_view");
+
   if (hasPageView) {
-    await prisma.proposal.update({
-      where: { id: proposal.id },
-      data: {
-        firstViewedAt: proposal.firstViewedAt ?? now,
-        lastViewedAt: now,
-        // A decided proposal keeps its outcome; only open ones advance to VIEWED.
-        status:
-          proposal.status === "DRAFT" || proposal.status === "SENT"
-            ? "VIEWED"
-            : proposal.status,
-      },
+    // A decided proposal keeps its outcome; only open ones advance to VIEWED.
+    const nextStatus =
+      proposal.status === "DRAFT" || proposal.status === "SENT"
+        ? ("VIEWED" as const)
+        : proposal.status;
+
+    // Claiming the first view atomically is what makes the notification
+    // fire exactly once: two concurrent beacons can't both match
+    // `firstViewedAt: null`, so only one update reports a count of 1.
+    const claimed = await prisma.proposal.updateMany({
+      where: { id: proposal.id, firstViewedAt: null },
+      data: { firstViewedAt: now, lastViewedAt: now, status: nextStatus },
     });
+
+    const isFirstView = claimed.count === 1;
+
+    if (!isFirstView) {
+      await prisma.proposal.update({
+        where: { id: proposal.id },
+        data: { lastViewedAt: now, status: nextStatus },
+      });
+    } else {
+      // Runs after the response is sent, so a slow mail provider never delays
+      // the client's page or loses the beacon.
+      after(() =>
+        notifyFirstView({
+          id: proposal.id,
+          title: proposal.title,
+          clientLabel: proposal.client?.company ?? proposal.client?.name ?? null,
+        })
+      );
+    }
   } else {
     await prisma.proposal.update({
       where: { id: proposal.id },

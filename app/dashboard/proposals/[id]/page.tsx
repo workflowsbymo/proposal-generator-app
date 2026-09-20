@@ -67,7 +67,7 @@ export default async function ProposalDetailPage({ params }: PageProps) {
         </div>
       </div>
 
-      <section className="rounded-2xl border border-rule bg-surface p-6">
+      <section className="rounded-2xl border border-rule bg-paper p-6">
         <h2 className="font-semibold text-ink">Share with your client</h2>
         <p className="mt-1 text-sm text-ink-faint">
           Send this link however you like — no account needed to open it.
@@ -76,7 +76,7 @@ export default async function ProposalDetailPage({ params }: PageProps) {
           <input
             readOnly
             value={publicUrl}
-            className="min-w-0 flex-1 rounded-lg border border-rule bg-tint px-3.5 py-2.5 text-sm text-ink-soft"
+            className="min-w-0 flex-1 rounded-lg border border-rule bg-paper-sunk px-3.5 py-2.5 text-sm text-ink-soft"
           />
           <CopyLinkButton
             url={publicUrl}
@@ -101,7 +101,7 @@ export default async function ProposalDetailPage({ params }: PageProps) {
       <SectionEngagement sections={analytics.sections} />
 
       {proposal.signature ? (
-        <section className="rounded-2xl border border-rule bg-surface p-6">
+        <section className="rounded-2xl border border-rule bg-paper p-6">
           <h2 className="font-semibold text-ink">Signature</h2>
           <dl className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
             <Detail label="Signed by" value={proposal.signature.typedName} />
@@ -145,7 +145,7 @@ export default async function ProposalDetailPage({ params }: PageProps) {
       ) : null}
 
       {proposal.declineReason ? (
-        <section className="rounded-2xl border border-rule bg-surface p-6">
+        <section className="rounded-2xl border border-rule bg-paper p-6">
           <h2 className="font-semibold text-ink">Reason given for declining</h2>
           <p className="mt-2 text-ink-soft">{proposal.declineReason}</p>
         </section>
