@@ -79,7 +79,7 @@ export async function sendNotification(notification: Notification): Promise<void
   }
 
   try {
-    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+    const { data, error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: sender(),
       to: [to],
       subject: notification.subject,
@@ -91,7 +91,12 @@ export async function sendNotification(notification: Notification): Promise<void
       console.error(`[email] failed "${notification.subject}": ${error.message}`);
       return;
     }
-    console.info(`[email] sent "${notification.subject}" to ${to}`);
+    // The id is logged because "accepted by Resend" is not "delivered to the
+    // inbox": with it you can look the message up and see its delivery status
+    // rather than guessing which record belongs to which send.
+    console.info(
+      `[email] sent "${notification.subject}" to ${to} (resend id ${data?.id ?? "unknown"})`
+    );
   } catch (error) {
     console.error(
       `[email] threw sending "${notification.subject}":`,
