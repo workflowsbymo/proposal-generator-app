@@ -109,7 +109,7 @@ export async function callStructured<T extends z.ZodType>({
   let response;
   try {
     response = await client().messages.parse({
-      model: "claude-opus-5",
+      model: "claude-opus-5-5",
       max_tokens: maxTokens,
       thinking: { type: "adaptive" },
       system,
