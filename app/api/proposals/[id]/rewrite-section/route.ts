@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { GenerationError } from "@/lib/ai/client";
+import { AI_UNAVAILABLE_MESSAGE, AiUnavailableError, GenerationError } from "@/lib/ai/client";
 import { rewriteSection } from "@/lib/ai/rewrite-section";
 import { prisma } from "@/lib/db";
 import { formatZodError, parseProposalContent } from "@/lib/schema/proposal-content";
@@ -50,6 +50,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     return NextResponse.json({ ok: true, section: rewritten });
   } catch (error) {
+    if (error instanceof AiUnavailableError) {
+      return NextResponse.json(
+        { error: "ai_unavailable", detail: AI_UNAVAILABLE_MESSAGE },
+        { status: 503 }
+      );
+    }
     if (error instanceof GenerationError) {
       return NextResponse.json(
         { error: "rewrite_failed", detail: error.message },
