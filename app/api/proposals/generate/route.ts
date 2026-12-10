@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { AI_UNAVAILABLE_MESSAGE, AiUnavailableError } from "@/lib/ai/client";
 import { GenerationError, generateProposal } from "@/lib/ai/generate-proposal";
 import { companyContext, themeFromBranding } from "@/lib/branding";
 import { createProposal } from "@/lib/create-proposal";
@@ -42,6 +43,15 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, proposalId: proposal.id, slug: proposal.slug });
   } catch (error) {
+    // Provider-side failure: one fixed sentence, nothing about the provider.
+    // The status, error code and request id are already in the server log.
+    if (error instanceof AiUnavailableError) {
+      return NextResponse.json(
+        { error: "ai_unavailable", detail: AI_UNAVAILABLE_MESSAGE },
+        { status: 503 }
+      );
+    }
+    // Written by us and safe to show: refusals, truncation, bad shape.
     if (error instanceof GenerationError) {
       return NextResponse.json({ error: "generation_failed", detail: error.message }, { status: 502 });
     }

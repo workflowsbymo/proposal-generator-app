@@ -65,23 +65,26 @@ export function NewProposalForm() {
     }
   }
 
-  if (generating) {
-    return (
-      <div className="rounded-2xl border border-rule bg-paper px-8 py-16 text-center">
-        <span
-          aria-hidden
-          className="mx-auto block h-7 w-7 animate-spin rounded-full border-2 border-rule border-t-ink"
-        />
-        <p className="mt-6 font-medium text-ink">{WAITING_MESSAGES[messageIndex]}</p>
-        <p className="mt-2 text-sm text-ink-faint">
-          Writing a full proposal usually takes under a minute. Please keep this tab open.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={onSubmit} className="space-y-6">
+    <>
+      {generating ? (
+        <div className="rounded-2xl border border-rule bg-paper px-8 py-16 text-center">
+          <span
+            aria-hidden
+            className="mx-auto block h-7 w-7 animate-spin rounded-full border-2 border-rule border-t-ink"
+          />
+          <p className="mt-6 font-medium text-ink">{WAITING_MESSAGES[messageIndex]}</p>
+          <p className="mt-2 text-sm text-ink-faint">
+            Writing a full proposal usually takes under a minute. Please keep this tab open.
+          </p>
+        </div>
+      ) : null}
+
+      {/* The form stays mounted and is merely hidden while generating. Swapping
+          it out for the spinner unmounted these uncontrolled inputs, so a failed
+          attempt wiped everything the user had typed and the whole brief had to
+          be retyped to retry. */}
+      <form onSubmit={onSubmit} className={`space-y-6 ${generating ? "hidden" : ""}`}>
       <Card title="Who is it for?">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Client name" required>
@@ -166,7 +169,8 @@ export function NewProposalForm() {
           Generate proposal
         </button>
       </div>
-    </form>
+      </form>
+    </>
   );
 }
 

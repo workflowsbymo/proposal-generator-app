@@ -2,33 +2,74 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
 
+/**
+ * A failure the user can act on, safe to show verbatim: the model refused, ran
+ * out of room, or returned a shape we couldn't use. These messages are written
+ * by us and never contain provider text.
+ */
 export class GenerationError extends Error {}
+
+/**
+ * The provider itself failed — auth, quota, org state, rate limit, 5xx, or the
+ * network. The user gets one fixed sentence; the detail goes to the server log
+ * only. Raw provider messages have leaked account state before (an
+ * `organization_on_hold` body was rendered straight into the UI), so this
+ * class deliberately carries no provider text at all.
+ */
+export class AiUnavailableError extends Error {
+  constructor() {
+    super(AI_UNAVAILABLE_MESSAGE);
+  }
+}
+
+/** The single copy of this message for every AI feature. */
+export const AI_UNAVAILABLE_MESSAGE =
+  "Proposal generation is temporarily unavailable. Please try again later.";
 
 function client(): Anthropic {
   if (!process.env.ANTHROPIC_API_KEY) {
-    throw new GenerationError(
-      "ANTHROPIC_API_KEY is not set. Add it to .env to generate proposals."
-    );
+    // A missing key is a server misconfiguration, not something a user can fix,
+    // so it reads as unavailable to them and names itself in the log.
+    console.error("[ai] ANTHROPIC_API_KEY is not set — add it to .env");
+    throw new AiUnavailableError();
   }
   return new Anthropic();
 }
 
-/** Turns SDK failures into something worth showing a non-technical user. */
-function describeApiError(error: unknown): string | null {
-  if (error instanceof Anthropic.AuthenticationError) {
-    return "The Claude API key was rejected. Check ANTHROPIC_API_KEY in your .env.";
-  }
-  if (error instanceof Anthropic.RateLimitError) {
-    return "Claude is rate limiting right now. Wait a moment and try again.";
-  }
+/**
+ * Logs everything useful about a provider failure, server-side only: status,
+ * error type and code, and the request id to quote to support. Never returned
+ * to the caller.
+ */
+function logApiFailure(context: string, error: unknown): void {
   if (error instanceof Anthropic.APIError) {
-    const message = String(error.message ?? "");
-    if (/credit balance is too low/i.test(message)) {
-      return "Your Anthropic account is out of credit, so this couldn't be written. Add credits under Plans & Billing at console.anthropic.com, then try again.";
-    }
-    return `Claude returned an error: ${message}`;
+    // The SDK nests the provider's body under `.error`; pull the type and code
+    // out when present without assuming a shape.
+    const body = error.error as
+      | { type?: string; error?: { type?: string; message?: string } }
+      | undefined;
+
+    console.error(
+      `[ai] ${context} failed —`,
+      JSON.stringify({
+        status: error.status ?? null,
+        errorType: error.type ?? body?.error?.type ?? body?.type ?? null,
+        providerMessage: body?.error?.message ?? error.message ?? null,
+        requestId: error.requestID ?? null,
+        // The parsed fields above cover the common shape; the raw body is kept
+        // so a specific code (organization_on_hold, say) isn't lost just
+        // because it sits somewhere this function didn't anticipate. Error
+        // bodies never echo credentials, and this never leaves the server.
+        body: body ?? null,
+      })
+    );
+    return;
   }
-  return null;
+
+  console.error(
+    `[ai] ${context} failed with a non-API error —`,
+    error instanceof Error ? `${error.name}: ${error.message}` : String(error)
+  );
 }
 
 /**
@@ -76,9 +117,12 @@ export async function callStructured<T extends z.ZodType>({
       output_config: { format: zodOutputFormat(schema) },
     });
   } catch (error) {
-    const described = describeApiError(error);
-    if (described) throw new GenerationError(described);
-    throw error;
+    // Every provider-side failure lands here: 400s like organization_on_hold,
+    // 401/403 auth, 429 rate limits, 5xx, and connection/timeout errors, which
+    // the SDK also raises as APIError subclasses. All of them become one
+    // friendly sentence, with the detail logged server-side.
+    logApiFailure(subject, error);
+    throw new AiUnavailableError();
   }
 
   if (response.stop_reason === "refusal") {
